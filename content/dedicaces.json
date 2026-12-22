@@ -1,11 +1,10 @@
 {
   "sousTitre": "Séances de dédicaces, salons et rencontres avec les lecteurs",
   "messageVide": "« Les séances de dédicaces ont été de beaux moments de partage et de convivialité autour de mon livre. Je tiens à remercier chaleureusement toutes les personnes qui ont pris le temps de venir à ma rencontre, d'échanger quelques mots avec moi et de découvrir Une vie rêvée. » Désiré Ménardy",
-  "blocs": [],
   "items": [
     {
       "date": "2027-03-21",
-      "horaires": "9 h – 17 h",
+      "horaires": "9 h – 17 h",
       "lieu": "Salon du livre · Espace Rodin",
       "ville": "Azay-le-Rideau",
       "affiche": "images/2027-03-21-azay-le-rideau-salon-du-livre.png",
