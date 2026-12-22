@@ -75,6 +75,11 @@ const plan = r => 'https://www.google.com/maps/search/?api=1&query=' + encodeURI
 function blocRencontres(d, sansPassees){
   const R = d.aVenir[0];
   const passees = d.passees.map(p => { const x = jd(p.date); return `<div class="carte-date"><div class="d"><b>${x.n}</b><small>${MOIS_COURT[MOIS.indexOf(x.m)]}</small></div><div class="t"><b>${esc(p.lieu)}</b><br>${esc(p.ville)} · ${x.a}</div>${p.affiche ? `<img src="${img(p.affiche)}" data-loupe alt="Affiche">` : ''}</div>`; }).join('');
+  if (!R && !sansPassees) {
+    // Accueil sans date à venir : les annonces et le message de l'auteur (page Rencontres), sinon les dates passées
+    const P = d.dedicaces_page || {}, libres = blocsLibres(P.blocs), msg = reglable(P.messageVide, '');
+    if (libres || msg) return libres + (msg ? `<p class="intro-rub mot-auteur">${esc(msg)}</p>` : '');
+  }
   if (!R) return sansPassees ? (x => x ? `<p class="intro-rub" style="color:var(--bleu-clair)">${esc(x)}</p>` : '')(reglable((d.dedicaces_page || {}).messageVide, 'Aucune rencontre prévue pour le moment. Revenez bientôt !')) : `<div style="max-width:520px;margin:auto"><div class="passe-titre">Les rencontres passées</div>${passees}</div>`;
   const x = jd(R.date);
   const troisieme = (!sansPassees && passees) || (sansPassees && d.aVenir.length > 1);

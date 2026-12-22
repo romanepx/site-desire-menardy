@@ -842,3 +842,10 @@ footer .liens-bas{display:flex;gap:22px}
 
 .note-papier{margin-top:16px;font-size:.85rem;line-height:1.5;color:var(--gris);text-align:left}
 .r-bleu .note-papier{color:var(--bleu-clair)}
+
+/* Accueil : message de l'auteur sous ses annonces */
+.mot-auteur{font-family:var(--titre);font-style:italic;font-size:1.2rem;line-height:1.6;max-width:720px;margin:56px auto 0}
+.r-bleu .mot-auteur{color:#eef3f6}
+.libres:only-child,.libres + .mot-auteur{}
+.r-bleu .libre h3{color:#fff}
+.r-bleu .libre-photos.n1 img{background:transparent;box-shadow:none}
