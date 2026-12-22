@@ -874,3 +874,4 @@ footer .liens-bas{display:flex;gap:22px}
 a.annonce .ann-heure{display:inline;white-space:nowrap}
 a.annonce .sep{font-style:normal}
 @media(max-width:760px){a.annonce .ann-heure{display:block}a.annonce .sep{display:none}}
+.annonce .point{display:none!important}
