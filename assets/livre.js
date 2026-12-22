@@ -73,6 +73,7 @@ function afficherLivre(vue) {
                 ${p.image ? `<span class="i-photo" data-loupe="${img(p.image)}"><img src="${img(p.image)}" alt="" loading="lazy"></span>` : ''}
                 <span class="p-nom-dos">${esc(p.nom)}</span>
                 <span class="i-legende">${esc(p.texte)}</span>
+                ${p.image ? `<span class="i-voir" data-loupe="${img(p.image)}">Voir l'image en grand ↗</span>` : ''}
               </span>
             </button>`).join('')}</div>`),
       backstage: () => {
