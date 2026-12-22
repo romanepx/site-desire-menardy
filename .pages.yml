@@ -78,6 +78,10 @@ content:
       - name: affiche
         label: Affiche (facultatif)
         type: image
+      - name: texte
+        label: Petit mot (facultatif)
+        type: text
+        description: Affiché sous la carte du rendez-vous, par exemple pour présenter un salon.
   - name: articles
     label: Blog
     description: Racontez une dédicace, un salon, une bonne nouvelle… Chaque article a sa propre page avec un diaporama de photos.

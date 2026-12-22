@@ -83,7 +83,8 @@ function blocRencontres(d, sansPassees){
   if (!R) return sansPassees ? (x => x ? `<p class="intro-rub" style="color:var(--bleu-clair)">${esc(x)}</p>` : '')(reglable((d.dedicaces_page || {}).messageVide, 'Aucune rencontre prévue pour le moment. Revenez bientôt !')) : `<div style="max-width:520px;margin:auto"><div class="passe-titre">Les rencontres passées</div>${passees}</div>`;
   const x = jd(R.date);
   const troisieme = (!sansPassees && passees) || (sansPassees && d.aVenir.length > 1);
-  return `<div class="compo${troisieme ? '' : ' deux'}">
+  const mot = R.texte ? `<div class="rdv-texte">${paras(R.texte)}</div>` : '';
+  return mot + `<div class="compo${troisieme ? '' : ' deux'}">
     <div class="grande-date"><span class="rebours-jours" data-jour="${R.date}"></span><div class="jour">${x.j} · prochaine rencontre</div><div class="num">${x.n}</div><div class="mois">${x.m} ${x.a}</div>
       <div class="ou"><b>${esc(R.lieu)}</b>${esc(R.ville)}${R.horaires ? '<br>' + esc(R.horaires) : ''}</div>
       <a class="btn btn-blanc" href="${plan(R)}" target="_blank" rel="noopener">Voir le plan</a></div>

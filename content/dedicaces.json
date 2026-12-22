@@ -1,16 +1,16 @@
 {
   "sousTitre": "Séances de dédicaces, salons et rencontres avec les lecteurs",
   "messageVide": "« Les séances de dédicaces ont été de beaux moments de partage et de convivialité autour de mon livre. Je tiens à remercier chaleureusement toutes les personnes qui ont pris le temps de venir à ma rencontre, d'échanger quelques mots avec moi et de découvrir Une vie rêvée. » Désiré Ménardy",
-  "blocs": [
-    {
-      "titre": "Prochain rendez-vous : dimanche 21 mars 2027 !",
-      "texte": "L'auteur est heureux de vous annoncer sa participation à son tout premier salon du livre, qui se tiendra à Azay-le-Rideau. Une grande première pour lui, qu'il attend avec beaucoup d'enthousiasme et d'impatience ! Ce sera une belle occasion de venir à sa rencontre, d'échanger avec lui et de découvrir son livre Une vie rêvée. Au plaisir de vous y retrouver nombreux !",
-      "photos": [
-        "images/2027-03-21-azay-le-rideau-salon-du-livre.png"
-      ]
-    }
-  ],
+  "blocs": [],
   "items": [
+    {
+      "date": "2027-03-21",
+      "horaires": "9 h – 17 h",
+      "lieu": "Salon du livre · Espace Rodin",
+      "ville": "Azay-le-Rideau",
+      "affiche": "images/2027-03-21-azay-le-rideau-salon-du-livre.png",
+      "texte": "L'auteur est heureux de vous annoncer sa participation à son tout premier salon du livre, qui se tiendra à Azay-le-Rideau. Une grande première pour lui, qu'il attend avec beaucoup d'enthousiasme et d'impatience ! Ce sera une belle occasion de venir à sa rencontre, d'échanger avec lui et de découvrir son livre Une vie rêvée. Au plaisir de vous y retrouver nombreux !"
+    },
     {
       "date": "2026-11-28",
       "lieu": "Super U",

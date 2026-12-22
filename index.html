@@ -48,7 +48,7 @@ chargerContenu().then(d => {
 
   ${N.visible && N.titre
     ? `<div class="annonce"><span class="point">●</span>&nbsp; ${esc(N.titre)} &nbsp;<span>${esc(N.texte)}</span></div>`
-    : R ? `<a class="annonce" href="#rencontres"><span class="point">●</span>&nbsp; <span class="rebours-jours" data-jour="${R.date}"></span>Prochaine dédicace : ${jourFr(R.date)} &nbsp;<span>${[esc(R.lieu), esc(R.ville)].filter(Boolean).join(', ')}${R.horaires ? ' · ' + esc(R.horaires) : ''}</span><span class="voir">Détails →</span></a>` : ''}
+    : R ? `<a class="annonce" href="#rencontres"><span class="point">●</span>&nbsp; <span class="rebours-jours" data-jour="${R.date}"></span>Prochaine rencontre : ${jourFr(R.date)} &nbsp;<span>${[esc(R.lieu), esc(R.ville)].filter(Boolean).join(', ')}${R.horaires ? ' · ' + esc(R.horaires) : ''}</span><span class="voir">Détails →</span></a>` : ''}
 
   ${rubrique('livre', 'Le livre', esc(L.titre), `
     <div class="quatrieme">${paras((L.resume || '').split(/\n\s*\n/)[0])}</div>
