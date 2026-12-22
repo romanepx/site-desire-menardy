@@ -174,13 +174,13 @@ function pied(d){
 }
 
 // Typographie française : espace insécable après « et avant » : ; ! ?
-const typo = t => t.replace(/«[ \u00a0\u202f]*/g, '«\u00a0').replace(/[ \u00a0\u202f]*»/g, '\u00a0»').replace(/ +([:;!?])(?=\s|$|[»)])/g, '\u00a0$1');
+const typo = t => t.replace(/«[ \u00a0\u202f]*/g, '«\u00a0').replace(/[ \u00a0\u202f]*»/g, '\u00a0»').replace(/ +([:;!?])(?=\s|$|[»)])/g, '\u00a0$1').replace(/(\d) +(h\b|min\b|€|%)/gi, '$1\u00a0$2').replace(/ +([–-]) +(?=\d)/g, '\u00a0$1 ');
 function finaliser(){
   // Espaces insécables dans tous les textes de la page
   const racine = document.getElementById('site');
   if (racine && document.createTreeWalker) {
     const w = document.createTreeWalker(racine, 4); let n;
-    while ((n = w.nextNode())) if (/[«»:;!?]/.test(n.nodeValue) && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) n.nodeValue = typo(n.nodeValue);
+    while ((n = w.nextNode())) if (/[«»:;!?]|\d /.test(n.nodeValue) && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) n.nodeValue = typo(n.nodeValue);
   }
   // Les mots en filigrane trop longs sont un peu plus petits pour rester dans l'écran
   document.querySelectorAll('.rubrique[data-mot]').forEach(s => { if (s.dataset.mot.length > 8) s.dataset.long = ''; });
