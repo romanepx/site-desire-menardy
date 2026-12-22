@@ -31,7 +31,24 @@ const idYoutube = u => (String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|
 function blocsLibres(blocs){
   blocs = (blocs || []).filter(b => b && (b.titre || b.texte || (b.photos || []).length || b.video));
   if (!blocs.length) return '';
+  // Plusieurs blocs d'affilée avec une seule photo (sans titre ni vidéo) : regroupés en un bandeau qui défile
+  const seule = b => !b.titre && !b.video && [].concat(b.photos || []).filter(Boolean).length === 1;
+  const groupes = [];
+  blocs.forEach(b => {
+    const g = groupes[groupes.length - 1];
+    if (seule(b) && g && g.galerie && !b.texte) g.items.push(b);
+    else if (seule(b)) groupes.push({galerie: true, texte: b.texte, items: [b]});
+    else groupes.push(b);
+  });
+  const legende = l => /^\d{4}-\d{2}-\d{2}$/.test(l || '') ? dateFr(l) : esc(l || '');
+  blocs = groupes.map(g => !g.galerie ? g : g.items.length === 1 ? g.items[0] : {galerie: g});
   return `<div class="libres">${blocs.map(b => {
+    if (b.galerie) return `<article class="libre">
+      ${b.galerie.texte ? `<div class="libre-txt">${paras(b.galerie.texte)}</div>` : ''}
+      <div class="defile"><div class="defile-piste">${b.galerie.items.map(x => { const ph = [].concat(x.photos)[0]; return `<figure><img src="${img(ph)}" data-loupe alt="${esc(x.legende || '')}" loading="lazy">${x.legende ? `<figcaption>${legende(x.legende)}</figcaption>` : ''}</figure>`; }).join('')}</div>
+        <button type="button" class="defile-fl" data-dir="-1" aria-label="Photos précédentes">←</button><button type="button" class="defile-fl" data-dir="1" aria-label="Photos suivantes">→</button></div>
+      <p class="defile-aide">${b.galerie.items.length} photos · faites défiler, touchez une photo pour l'agrandir</p>
+    </article>`;
     const photos = [].concat(b.photos || []).filter(Boolean), yt = idYoutube(b.video);
     return `<article class="libre">
       ${b.titre ? `<h3>${esc(b.titre)}</h3>` : ''}
@@ -184,6 +201,10 @@ function finaliser(){
     document.body.appendChild(s);
   }
   if (window.PRERENDU) return; // préparation des pages par Netlify : pas d'interactions à brancher
+  // Bandeaux de photos : flèches pour faire défiler
+  document.querySelectorAll('.defile').forEach(g => g.querySelectorAll('.defile-fl').forEach(f => f.addEventListener('click', () => {
+    const p = g.querySelector('.defile-piste'); p.scrollBy({left: +f.dataset.dir * p.clientWidth * .8, behavior: 'smooth'});
+  })));
   // Vidéos YouTube : rien n'est chargé (ni cookie) avant le clic du visiteur
   document.querySelectorAll('.video[data-yt]').forEach(v => v.querySelector('button').addEventListener('click', () => {
     v.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.dataset.yt}?autoplay=1&rel=0" title="Vidéo YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
