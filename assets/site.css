@@ -874,3 +874,7 @@ footer .liens-bas{display:flex;gap:22px}
 a.annonce .ann-heure{display:inline;white-space:nowrap}
 a.annonce .sep{font-style:normal}
 @media(max-width:760px){a.annonce .ann-heure{display:block}a.annonce .sep{display:none}}
+
+/* Point rouge : espace géré en CSS (évite une ligne vide qui décale tout sur téléphone) */
+.annonce .point{margin-right:.7em}
+@media(max-width:760px){a.annonce .point,.annonce .point{display:block;margin:0 auto 6px;line-height:1}}
