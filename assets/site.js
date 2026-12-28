@@ -102,7 +102,7 @@ function blocRencontres(d, sansPassees){
   const troisieme = (!sansPassees && passees) || (sansPassees && d.aVenir.length > 1);
   const mot = R.texte ? `<div class="rdv-texte">${paras(R.texte)}</div>` : '';
   return mot + `<div class="compo${troisieme ? '' : ' deux'}">
-    <div class="grande-date"><span class="rebours-jours" data-jour="${R.date}"></span><div class="jour">${x.j} · prochaine rencontre</div><div class="num">${x.n}</div><div class="mois">${x.m} ${x.a}</div>
+    <div class="grande-date"><span class="rebours-jours" data-jour="${R.date}"></span><div class="jour">Prochaine rencontre</div><div class="mois jour-sem">${x.j}</div><div class="num">${x.n}</div><div class="mois">${x.m} ${x.a}</div>
       <div class="ou"><b>${esc(R.lieu)}</b>${esc(R.ville)}${R.horaires ? '<br>' + esc(R.horaires) : ''}</div>
       <a class="btn btn-blanc" href="${plan(R)}" target="_blank" rel="noopener">Voir le plan</a></div>
     ${R.affiche ? `<img class="milieu affiche-penchee" src="${img(R.affiche)}" data-loupe alt="Affiche de la rencontre">` : '<span class="milieu"></span>'}

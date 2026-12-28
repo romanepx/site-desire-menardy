@@ -878,3 +878,6 @@ a.annonce .sep{font-style:normal}
 /* Point rouge : espace géré en CSS (évite une ligne vide qui décale tout sur téléphone) */
 .annonce .point{margin-right:.7em}
 @media(max-width:760px){a.annonce .point,.annonce .point{display:block;margin:0 auto 6px;line-height:1}}
+
+/* Grande date : le jour de la semaine au-dessus du chiffre */
+.grande-date .jour-sem{margin:10px 0 -4px;text-transform:capitalize}
