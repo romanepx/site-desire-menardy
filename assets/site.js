@@ -255,7 +255,7 @@ function finaliser(){
       <button type="button" class="cm-x" aria-label="Fermer">×</button>
       <div class="lab">Commander par e-mail</div>
       <p class="cm-adr">${esc(adr)}</p>
-      <p class="cm-sujet">Copiez l'adresse puis écrivez à l'auteur depuis votre messagerie${sujet ? `, avec pour objet\u00a0«\u00a0${esc(sujet)}\u00a0»` : ''}.</p>
+      <p class="cm-sujet">Copiez l'adresse puis écrivez à l'auteur depuis votre messagerie.</p>
       <button type="button" class="cm-btn" data-cm-copier>Copier l'adresse</button>
     </div>`;
     const fermer = () => { f.remove(); document.removeEventListener('keydown', esc_); };
