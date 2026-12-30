@@ -250,16 +250,13 @@ function finaliser(){
     e.preventDefault();
     const m = a.getAttribute('href'), adr = decodeURIComponent(m.slice(7).split('?')[0]);
     const q = new URLSearchParams(m.split('?')[1] || ''), sujet = q.get('subject') || '';
-    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(adr)}&su=${encodeURIComponent(sujet)}`;
     const f = document.createElement('div'); f.className = 'choix-mail';
     f.innerHTML = `<div class="cm-boite" role="dialog" aria-modal="true" aria-label="Écrire à l'auteur">
       <button type="button" class="cm-x" aria-label="Fermer">×</button>
       <div class="lab">Commander par e-mail</div>
       <p class="cm-adr">${esc(adr)}</p>
-      ${sujet ? `<p class="cm-sujet">Objet : ${esc(sujet)}</p>` : ''}
-      <a class="cm-btn" href="${esc(m)}">Ouvrir ma messagerie</a>
-      <a class="cm-btn cm-sec" href="${esc(gmail)}" target="_blank" rel="noopener">Écrire avec Gmail</a>
-      <button type="button" class="cm-btn cm-sec" data-cm-copier>Copier l'adresse</button>
+      <p class="cm-sujet">Copiez l'adresse puis écrivez à l'auteur depuis votre messagerie${sujet ? `, avec pour objet\u00a0«\u00a0${esc(sujet)}\u00a0»` : ''}.</p>
+      <button type="button" class="cm-btn" data-cm-copier>Copier l'adresse</button>
     </div>`;
     const fermer = () => { f.remove(); document.removeEventListener('keydown', esc_); };
     const esc_ = ev => { if (ev.key === 'Escape') fermer(); };

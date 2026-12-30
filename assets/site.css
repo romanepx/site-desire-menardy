@@ -887,7 +887,7 @@ a.annonce .sep{font-style:normal}
 .cm-boite{position:relative;background:#fff;max-width:420px;width:100%;padding:36px 30px 30px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
 .cm-x{position:absolute;top:8px;right:12px;border:0;background:none;font-size:1.8rem;line-height:1;color:var(--gris);cursor:pointer}
 .cm-adr{font-size:1.15rem;font-weight:600;color:var(--bleu);margin:10px 0 4px;word-break:break-all}
-.cm-sujet{font-size:.9rem;color:var(--gris);margin:0 0 20px}
+.cm-sujet{font-size:.9rem;line-height:1.5;color:var(--gris);margin:0 0 20px}
 .cm-btn{display:block;width:100%;margin-top:10px;padding:14px;border:2px solid var(--bleu);background:var(--bleu);color:#fff;font:inherit;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer}
 .cm-btn.cm-sec{background:#fff;color:var(--bleu)}
 .cm-btn:hover{background:var(--rouge);border-color:var(--rouge);color:#fff}
