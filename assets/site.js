@@ -244,4 +244,32 @@ function finaliser(){
     catch { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Adresse sélectionnée'; }
     setTimeout(() => b.textContent = "Copier l'adresse", 2500);
   }));
+
+  // Boutons « par e-mail » : petite fenêtre de choix (tout le monde n'a pas d'appli mail configurée)
+  document.querySelectorAll('a.boutton[href^="mailto:"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    const m = a.getAttribute('href'), adr = decodeURIComponent(m.slice(7).split('?')[0]);
+    const q = new URLSearchParams(m.split('?')[1] || ''), sujet = q.get('subject') || '';
+    const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(adr)}&su=${encodeURIComponent(sujet)}`;
+    const f = document.createElement('div'); f.className = 'choix-mail';
+    f.innerHTML = `<div class="cm-boite" role="dialog" aria-modal="true" aria-label="Écrire à l'auteur">
+      <button type="button" class="cm-x" aria-label="Fermer">×</button>
+      <div class="lab">Commander par e-mail</div>
+      <p class="cm-adr">${esc(adr)}</p>
+      ${sujet ? `<p class="cm-sujet">Objet : ${esc(sujet)}</p>` : ''}
+      <a class="cm-btn" href="${esc(m)}">Ouvrir ma messagerie</a>
+      <a class="cm-btn cm-sec" href="${esc(gmail)}" target="_blank" rel="noopener">Écrire avec Gmail</a>
+      <button type="button" class="cm-btn cm-sec" data-cm-copier>Copier l'adresse</button>
+    </div>`;
+    const fermer = () => { f.remove(); document.removeEventListener('keydown', esc_); };
+    const esc_ = ev => { if (ev.key === 'Escape') fermer(); };
+    f.addEventListener('click', ev => { if (ev.target === f || ev.target.closest('.cm-x')) fermer(); });
+    f.querySelector('[data-cm-copier]').addEventListener('click', async ev => {
+      const b = ev.currentTarget;
+      try { await navigator.clipboard.writeText(adr); b.textContent = 'Adresse copiée ✓'; }
+      catch { const r = document.createRange(); r.selectNodeContents(f.querySelector('.cm-adr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Adresse sélectionnée'; }
+    });
+    document.addEventListener('keydown', esc_);
+    document.body.appendChild(f); f.querySelector('.cm-btn').focus();
+  }));
 }
